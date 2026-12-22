@@ -1,0 +1,945 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Для Иоанночки поздравление с Новым годом ❤️</title>
+
+    <!-- Шрифты Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Marck+Script&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-top: #060e1f;
+            --bg-mid: #0d1b36;
+            --bg-bot: #071022;
+            --gold: #f6d58e;
+            --gold-soft: rgba(246, 213, 142, 0.45);
+            --gold-border: rgba(246, 213, 142, 0.38);
+            --glass: rgba(13, 24, 48, 0.68);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --heart-1: #ff7a95;
+            --heart-2: #ff2d55;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Фоновое боке и снег */
+        .bokeh-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bokeh {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(28px);
+            opacity: 0.22;
+            animation: floatBokeh 14s ease-in-out infinite alternate;
+        }
+
+        .bokeh.b1 { width: 180px; height: 180px; background: #f6d58e; top: 8%; left: -40px; }
+        .bokeh.b2 { width: 140px; height: 140px; background: #ff9f7f; top: 24%; right: -30px; animation-delay: -3s; }
+        .bokeh.b3 { width: 220px; height: 220px; background: #ffd166; bottom: 18%; left: -60px; opacity: 0.14; animation-delay: -6s; }
+        .bokeh.b4 { width: 160px; height: 160px; background: #ffbe76; bottom: 6%; right: -40px; opacity: 0.18; animation-delay: -9s; }
+
+        @keyframes floatBokeh {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(18px, -24px) scale(1.12); }
+        }
+
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Верхняя гирлянда */
+        .garland-wrap {
+            position: relative;
+            width: 100%;
+            height: 58px;
+            z-index: 5;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .garland-svg {
+            width: 100%;
+            height: 58px;
+            display: block;
+        }
+
+        .bulb {
+            animation: twinkle 2.4s ease-in-out infinite alternate;
+        }
+        .bulb:nth-child(2n) { animation-delay: 0.7s; }
+        .bulb:nth-child(3n) { animation-delay: 1.4s; }
+        .bulb:nth-child(4n) { animation-delay: 2.1s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.55; filter: brightness(0.85); }
+            100% { opacity: 1; filter: brightness(1.35) drop-shadow(0 0 8px rgba(255, 224, 150, 0.9)); }
+        }
+
+        /* Основной контейнер */
+        .container {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            max-width: 460px;
+            margin: 0 auto;
+            padding: 8px 18px 42px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        /* Главный заголовок */
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.55rem, 6.2vw, 2.05rem);
+            font-weight: 800;
+            line-height: 1.24;
+            text-align: center;
+            color: var(--gold);
+            text-shadow: 0 2px 18px rgba(246, 213, 142, 0.45), 0 4px 12px rgba(0, 0, 0, 0.5);
+            margin-top: 2px;
+            padding: 0 4px;
+        }
+
+        /* Карточки со снегом */
+        .snow-card {
+            position: relative;
+            width: 100%;
+            border-radius: 22px;
+        }
+
+        /* Декоративные сугробы сверху карточек */
+        .snow-cap-left,
+        .snow-cap-right {
+            position: absolute;
+            top: -10px;
+            height: 22px;
+            pointer-events: none;
+            z-index: 6;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+        }
+
+        .snow-cap-left { left: 10px; width: 78px; }
+        .snow-cap-right { right: 10px; width: 78px; transform: scaleX(-1); }
+
+        /* Рамка для фото */
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            min-height: 220px;
+            border-radius: 22px;
+            border: 2px solid rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(246, 213, 142, 0.14);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .media-fallback {
+            width: 100%;
+            padding: 36px 20px;
+            text-align: center;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+
+        .media-fallback.show {
+            display: flex;
+        }
+
+        .media-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 999px;
+            border: 1px solid var(--gold-border);
+            background: linear-gradient(135deg, rgba(246, 213, 142, 0.24), rgba(246, 213, 142, 0.12));
+            color: var(--gold);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .media-btn:active {
+            transform: scale(0.96);
+        }
+
+        .hidden-input {
+            display: none;
+        }
+
+        /* Подзаголовок над поздравлением */
+        .subtitle-script {
+            font-family: 'Marck Script', cursive;
+            font-size: clamp(1.8rem, 7vw, 2.25rem);
+            color: var(--gold);
+            text-align: center;
+            text-shadow: 0 2px 14px rgba(246, 213, 142, 0.4);
+            margin-top: 2px;
+            margin-bottom: -8px;
+        }
+
+        /* Стеклянная карточка поздравления */
+        .message-card {
+            position: relative;
+            width: 100%;
+            padding: 26px 20px;
+            border-radius: 22px;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid var(--gold-border);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(246, 213, 142, 0.06);
+        }
+
+        .message-text {
+            font-size: 0.97rem;
+            line-height: 1.66;
+            color: #f1f5f9;
+            text-align: left;
+            letter-spacing: 0.01em;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Веточки остролиста по углам */
+        .holly {
+            position: absolute;
+            width: 38px;
+            height: 38px;
+            pointer-events: none;
+            z-index: 5;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+        }
+
+        .holly.tl { top: -10px; left: -10px; transform: rotate(-18deg); }
+        .holly.br { bottom: -10px; right: -10px; transform: rotate(162deg); }
+
+        /* Блок кнопки с сердечком */
+        .heart-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            padding: 6px 0;
+        }
+
+        .heart-prompt {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.98rem, 4.1vw, 1.12rem);
+            font-weight: 700;
+            text-align: center;
+            color: var(--gold);
+            text-shadow: 0 2px 12px rgba(246, 213, 142, 0.35);
+            max-width: 310px;
+            line-height: 1.38;
+        }
+
+        .heart-btn {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: heartbeat 1.7s ease-in-out infinite;
+            transition: transform 0.12s ease;
+            outline: none;
+        }
+
+        .heart-btn:active {
+            transform: scale(0.86);
+        }
+
+        .heart-btn svg {
+            width: 82px;
+            height: 82px;
+            filter: drop-shadow(0 8px 20px rgba(255, 45, 85, 0.65));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.08); }
+            70% { transform: scale(1); }
+        }
+
+        .heart-counter {
+            font-size: 0.85rem;
+            color: rgba(246, 213, 142, 0.85);
+            min-height: 20px;
+            text-align: center;
+        }
+
+        /* Блок видео */
+        .video-frame {
+            position: relative;
+            width: 100%;
+            min-height: 190px;
+            border-radius: 22px;
+            border: 1.5px solid var(--gold-border);
+            background: rgba(5, 11, 24, 0.8);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), 0 0 22px rgba(246, 213, 142, 0.1);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-frame video {
+            width: 100%;
+            max-height: 360px;
+            display: block;
+            background: #000;
+        }
+
+        /* Блок отзывов */
+        .feedback-card {
+            position: relative;
+            width: 100%;
+            padding: 24px 18px 20px;
+            border-radius: 22px;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid var(--gold-border);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .feedback-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-align: left;
+            padding-left: 2px;
+        }
+
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feedback-textarea {
+            width: 100%;
+            min-height: 98px;
+            padding: 13px 15px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(6, 14, 31, 0.62);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.96rem;
+            line-height: 1.48;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .feedback-textarea::placeholder {
+            color: rgba(203, 213, 225, 0.58);
+        }
+
+        .feedback-textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(246, 213, 142, 0.18);
+        }
+
+        .feedback-submit {
+            align-self: center;
+            min-width: 168px;
+            padding: 12px 26px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #f9e2a4 0%, #eab962 100%);
+            color: #1f1606;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.96rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(234, 185, 98, 0.42);
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .feedback-submit:active {
+            transform: scale(0.96);
+        }
+
+        .feedback-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .feedback-status {
+            text-align: center;
+            font-size: 0.88rem;
+            min-height: 18px;
+            color: #bbf7d0;
+        }
+
+        .feedback-status.error {
+            color: #fecaca;
+        }
+
+        .feedback-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 2px;
+        }
+
+        .feedback-item {
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .feedback-item-text {
+            font-size: 0.94rem;
+            line-height: 1.5;
+            color: #f1f5f9;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .feedback-item-time {
+            margin-top: 6px;
+            font-size: 0.74rem;
+            color: rgba(203, 213, 225, 0.62);
+            text-align: right;
+        }
+
+        .feedback-empty {
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(203, 213, 225, 0.58);
+            padding: 4px 0;
+        }
+
+        /* Подпись в самом низу */
+        .footer-note {
+            font-size: 0.82rem;
+            color: rgba(226, 232, 240, 0.52);
+            text-align: center;
+            margin-top: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        /* Частицы салюта из сердечек и искорок */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 20px;
+            will-change: transform, opacity;
+            animation: burstFly 1.15s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+        }
+
+        @keyframes burstFly {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+            }
+            75% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновые боке-огоньки -->
+    <div class="bokeh-layer" aria-hidden="true">
+        <div class="bokeh b1"></div>
+        <div class="bokeh b2"></div>
+        <div class="bokeh b3"></div>
+        <div class="bokeh b4"></div>
+    </div>
+
+    <!-- Слой падающего снега -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Верхняя праздничная гирлянда -->
+    <div class="garland-wrap" aria-hidden="true">
+        <svg class="garland-svg" viewBox="0 0 420 58" preserveAspectRatio="none">
+            <path d="M-10,6 Q52,44 118,12 Q184,46 250,14 Q316,46 382,12 Q410,28 430,8" fill="none" stroke="rgba(30,41,59,0.9)" stroke-width="2.2"/>
+            <!-- Лампочки -->
+            <g class="bulb"><circle cx="28" cy="24" r="6" fill="#ffd98a"/><circle cx="28" cy="24" r="11" fill="rgba(255,217,138,0.28)"/></g>
+            <g class="bulb"><circle cx="68" cy="28" r="5.5" fill="#ff9f7f"/><circle cx="68" cy="28" r="10" fill="rgba(255,159,127,0.25)"/></g>
+            <g class="bulb"><circle cx="106" cy="18" r="5.8" fill="#ffe6a7"/><circle cx="106" cy="18" r="10" fill="rgba(255,230,167,0.26)"/></g>
+            <g class="bulb"><circle cx="150" cy="28" r="6" fill="#ff758f"/><circle cx="150" cy="28" r="11" fill="rgba(255,117,143,0.24)"/></g>
+            <g class="bulb"><circle cx="192" cy="30" r="5.6" fill="#ffd98a"/><circle cx="192" cy="30" r="10" fill="rgba(255,217,138,0.26)"/></g>
+            <g class="bulb"><circle cx="236" cy="20" r="5.8" fill="#ffe6a7"/><circle cx="236" cy="20" r="10" fill="rgba(255,230,167,0.26)"/></g>
+            <g class="bulb"><circle cx="280" cy="30" r="6" fill="#ff9f7f"/><circle cx="280" cy="30" r="11" fill="rgba(255,159,127,0.25)"/></g>
+            <g class="bulb"><circle cx="326" cy="28" r="5.5" fill="#ffd98a"/><circle cx="326" cy="28" r="10" fill="rgba(255,217,138,0.26)"/></g>
+            <g class="bulb"><circle cx="368" cy="18" r="5.8" fill="#ff758f"/><circle cx="368" cy="18" r="10" fill="rgba(255,117,143,0.24)"/></g>
+            <g class="bulb"><circle cx="402" cy="22" r="5.5" fill="#ffe6a7"/><circle cx="402" cy="22" r="10" fill="rgba(255,230,167,0.26)"/></g>
+        </svg>
+    </div>
+
+    <main class="container">
+        <!-- 1. Главный заголовок -->
+        <h1 class="hero-title">Для Иоанночки поздравление с Новым годом ❤️</h1>
+
+        <!-- 2. Карточка с картинкой -->
+        <section class="snow-card">
+            <svg class="snow-cap-left" viewBox="0 0 80 24" aria-hidden="true">
+                <path d="M2,18 C10,2 34,2 44,10 C54,18 68,8 78,18 Z" fill="#eef4ff"/>
+                <path d="M4,18 C12,6 32,6 42,13 C52,19 66,11 76,18 Z" fill="#ffffff"/>
+            </svg>
+            <svg class="snow-cap-right" viewBox="0 0 80 24" aria-hidden="true">
+                <path d="M2,18 C10,2 34,2 44,10 C54,18 68,8 78,18 Z" fill="#eef4ff"/>
+                <path d="M4,18 C12,6 32,6 42,13 C52,19 66,11 76,18 Z" fill="#ffffff"/>
+            </svg>
+            <div class="photo-frame">
+                <img id="greeting-img" src="1000059175.jpg" alt="Новогодняя картинка">
+                <div class="media-fallback" id="img-fallback">
+                    <div>Картинка <strong>1000059175.jpg</strong> не найдена рядом с файлом.<br>Можешь выбрать её с телефона для предпросмотра:</div>
+                    <label class="media-btn" for="img-input">📷 Выбрать фото</label>
+                    <input class="hidden-input" type="file" id="img-input" accept="image/*">
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Подзаголовок -->
+        <h2 class="subtitle-script">Для одной такой ❤️</h2>
+
+        <!-- 4. Карточка поздравления -->
+        <section class="snow-card">
+            <svg class="snow-cap-left" viewBox="0 0 80 24" aria-hidden="true">
+                <path d="M2,18 C10,2 34,2 44,10 C54,18 68,8 78,18 Z" fill="#eef4ff"/>
+                <path d="M4,18 C12,6 32,6 42,13 C52,19 66,11 76,18 Z" fill="#ffffff"/>
+            </svg>
+            <svg class="snow-cap-right" viewBox="0 0 80 24" aria-hidden="true">
+                <path d="M2,18 C10,2 34,2 44,10 C54,18 68,8 78,18 Z" fill="#eef4ff"/>
+                <path d="M4,18 C12,6 32,6 42,13 C52,19 66,11 76,18 Z" fill="#ffffff"/>
+            </svg>
+
+            <div class="message-card">
+                <!-- Веточка остролиста вверху слева -->
+                <svg class="holly tl" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M20,20 C12,10 6,14 4,22 C12,24 14,24 20,20 Z" fill="#1e7e46"/>
+                    <path d="M20,20 C24,8 30,6 36,12 C32,18 28,20 20,20 Z" fill="#279b57"/>
+                    <circle cx="20" cy="20" r="3.6" fill="#e63946"/>
+                    <circle cx="15.5" cy="22.5" r="3.1" fill="#d62828"/>
+                    <circle cx="23.5" cy="23.5" r="3.2" fill="#f03e3e"/>
+                </svg>
+
+                <p class="message-text">Иоанна поздравляю тебя с новым годом. Желаю тебе что бы в новом году все твои мечты и планы обязательно сбывались, а трудности давались легко. Пусть в новом году у тебя будет много сил на все что ты хочешь и много много спокойных и теплых вечеров. Я тебя очень люблю и ценю каждую секунду проведенную с тобой. Спасибо что ты такая есть, очень хочу что бы в новом году у тебя было все отлично, ещё хочу что бы впереди было ещё больше теплых моментов с тобой. Все я устал писать 🥶</p>
+
+                <!-- Веточка остролиста внизу справа -->
+                <svg class="holly br" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M20,20 C12,10 6,14 4,22 C12,24 14,24 20,20 Z" fill="#1e7e46"/>
+                    <path d="M20,20 C24,8 30,6 36,12 C32,18 28,20 20,20 Z" fill="#279b57"/>
+                    <circle cx="20" cy="20" r="3.6" fill="#e63946"/>
+                    <circle cx="15.5" cy="22.5" r="3.1" fill="#d62828"/>
+                    <circle cx="23.5" cy="23.5" r="3.2" fill="#f03e3e"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 5. Кнопка с сердечком -->
+        <section class="heart-section">
+            <div class="heart-prompt">Ставь сердечко, если сделал твой день последним</div>
+            <button type="button" class="heart-btn" id="heart-btn" aria-label="Поставить сердечко">
+                <svg viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff8fa3"/>
+                            <stop offset="50%" stop-color="#ff4d6d"/>
+                            <stop offset="100%" stop-color="#d90429"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M50 86 C50 86 12 61 12 34 C12 20 23 11 36 11 C43 11 48 15 50 20 C52 15 57 11 64 11 C77 11 88 20 88 34 C88 61 50 86 50 86 Z" fill="url(#heartGrad)"/>
+                    <path d="M26 27 C29 21 35 19 40 20" stroke="rgba(255,255,255,0.55)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                </svg>
+            </button>
+            <div class="heart-counter" id="heart-counter"></div>
+        </section>
+
+        <!-- 6. Блок с видео -->
+        <section class="snow-card">
+            <div class="video-frame">
+                <video id="greeting-video" src="1000059176.mp4" controls playsinline></video>
+                <div class="media-fallback" id="video-fallback">
+                    <div>Видео <strong>1000059176.mp4</strong> не найдено рядом с файлом.<br>Можешь выбрать его с телефона для предпросмотра:</div>
+                    <label class="media-btn" for="video-input">🎥 Выбрать видео</label>
+                    <input class="hidden-input" type="file" id="video-input" accept="video/*">
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Блок отзывов -->
+        <section class="snow-card">
+            <svg class="snow-cap-left" viewBox="0 0 80 24" aria-hidden="true">
+                <path d="M2,18 C10,2 34,2 44,10 C54,18 68,8 78,18 Z" fill="#eef4ff"/>
+                <path d="M4,18 C12,6 32,6 42,13 C52,19 66,11 76,18 Z" fill="#ffffff"/>
+            </svg>
+            <svg class="snow-cap-right" viewBox="0 0 80 24" aria-hidden="true">
+                <path d="M2,18 C10,2 34,2 44,10 C54,18 68,8 78,18 Z" fill="#eef4ff"/>
+                <path d="M4,18 C12,6 32,6 42,13 C52,19 66,11 76,18 Z" fill="#ffffff"/>
+            </svg>
+
+            <div class="feedback-card">
+                <h2 class="feedback-title">Оставь свой отзыв 💌</h2>
+                <form class="feedback-form" id="feedback-form">
+                    <textarea
+                        id="feedback-input"
+                        class="feedback-textarea"
+                        placeholder="Напиши что-нибудь..."
+                        maxlength="1000"
+                        required
+                    ></textarea>
+                    <button type="submit" class="feedback-submit" id="feedback-submit">Отправить ✨</button>
+                    <div class="feedback-status" id="feedback-status"></div>
+                </form>
+                <div class="feedback-list" id="feedback-list"></div>
+            </div>
+        </section>
+
+        <!-- 8. Подпись в самом низу -->
+        <div class="footer-note">Ты обезьянка 🐒</div>
+    </main>
+
+    <!-- Скрипт снега, медиа и салюта из сердечек -->
+    <script>
+        // --- 1. Плавный падающий снег ---
+        (function initSnow() {
+            const canvas = document.getElementById('snow-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let flakes = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            function createFlakes() {
+                const count = Math.min(65, Math.floor(width / 7));
+                flakes = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2.6 + 0.8,
+                    s: Math.random() * 0.9 + 0.35,
+                    d: Math.random() * 0.6 - 0.3,
+                    o: Math.random() * 0.55 + 0.25
+                }));
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                for (const f of flakes) {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.o})`;
+                    ctx.fill();
+
+                    f.y += f.s;
+                    f.x += f.d + Math.sin(f.y * 0.015) * 0.25;
+
+                    if (f.y > height + 6) {
+                        f.y = -6;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 6) f.x = -6;
+                    if (f.x < -6) f.x = width + 6;
+                }
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', () => {
+                resize();
+                createFlakes();
+            });
+            resize();
+            createFlakes();
+            draw();
+        })();
+
+        // --- 2. Локальный выбор фото и видео, если файлы не найдены ---
+        const imgEl = document.getElementById('greeting-img');
+        const imgFallback = document.getElementById('img-fallback');
+        const imgInput = document.getElementById('img-input');
+
+        imgEl.addEventListener('error', () => {
+            imgEl.style.display = 'none';
+            imgFallback.classList.add('show');
+        });
+        imgEl.addEventListener('load', () => {
+            imgEl.style.display = 'block';
+            imgFallback.classList.remove('show');
+        });
+        imgInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            imgEl.src = URL.createObjectURL(file);
+        });
+
+        const videoEl = document.getElementById('greeting-video');
+        const videoFallback = document.getElementById('video-fallback');
+        const videoInput = document.getElementById('video-input');
+
+        videoEl.addEventListener('error', () => {
+            videoEl.style.display = 'none';
+            videoFallback.classList.add('show');
+        });
+        videoEl.addEventListener('loadeddata', () => {
+            videoEl.style.display = 'block';
+            videoFallback.classList.remove('show');
+        });
+        videoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            videoEl.src = URL.createObjectURL(file);
+            videoEl.style.display = 'block';
+            videoFallback.classList.remove('show');
+        });
+
+        // --- 3. Кнопка с сердечком и салют ---
+        const heartBtn = document.getElementById('heart-btn');
+        const heartCounter = document.getElementById('heart-counter');
+        let clicks = 0;
+
+        const emojis = ['❤️', '💖', '💕', '✨', '🌟', '💗', '🥰'];
+
+        heartBtn.addEventListener('click', () => {
+            clicks += 1;
+            const rect = heartBtn.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 18; i++) {
+                const p = document.createElement('span');
+                p.className = 'burst-particle';
+                p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+                const angle = (Math.PI * 2 * i) / 18 + (Math.random() * 0.4 - 0.2);
+                const dist = 70 + Math.random() * 95;
+                const dx = Math.cos(angle) * dist;
+                const dy = Math.sin(angle) * dist - 30;
+                const rot = (Math.random() * 120 - 60) + 'deg';
+
+                p.style.left = originX + 'px';
+                p.style.top = originY + 'px';
+                p.style.setProperty('--dx', dx + 'px');
+                p.style.setProperty('--dy', dy + 'px');
+                p.style.setProperty('--rot', rot);
+                p.style.fontSize = (16 + Math.random() * 14) + 'px';
+
+                document.body.appendChild(p);
+                p.addEventListener('animationend', () => p.remove());
+            }
+
+            heartCounter.textContent = `Сердечек отправлено: ${clicks} ❤️`;
+        });
+    </script>
+
+    <!-- Скрипт сохранения и отображения отзывов (Firebase Firestore) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const form = document.getElementById('feedback-form');
+        const input = document.getElementById('feedback-input');
+        const submitBtn = document.getElementById('feedback-submit');
+        const statusEl = document.getElementById('feedback-status');
+        const listEl = document.getElementById('feedback-list');
+
+        function formatTime(iso) {
+            if (!iso) return '';
+            const d = new Date(iso);
+            if (isNaN(d.getTime())) return '';
+            return d.toLocaleString('ru-RU', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function renderFeedbacks(items) {
+            listEl.innerHTML = '';
+            if (!items.length) {
+                const empty = document.createElement('div');
+                empty.className = 'feedback-empty';
+                empty.textContent = 'Пока нет отзывов. Напиши первый! ✨';
+                listEl.appendChild(empty);
+                return;
+            }
+
+            items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+            for (const item of items) {
+                const card = document.createElement('div');
+                card.className = 'feedback-item';
+
+                const text = document.createElement('div');
+                text.className = 'feedback-item-text';
+                text.textContent = item.text || '';
+
+                const time = document.createElement('div');
+                time.className = 'feedback-item-time';
+                time.textContent = formatTime(item.createdAt);
+
+                card.appendChild(text);
+                if (time.textContent) card.appendChild(time);
+                listEl.appendChild(card);
+            }
+        }
+
+        async function initFeedback() {
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+            if (typeof __firebase_config === 'undefined') {
+                // Резервный режим, если открыто локально без облачного конфига
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const text = input.value.trim();
+                    if (!text) return;
+                    const item = { text, createdAt: new Date().toISOString(), createdAtMs: Date.now() };
+                    const card = document.createElement('div');
+                    card.className = 'feedback-item';
+                    card.innerHTML = `<div class="feedback-item-text"></div><div class="feedback-item-time">${formatTime(item.createdAt)}</div>`;
+                    card.querySelector('.feedback-item-text').textContent = item.text;
+                    listEl.prepend(card);
+                    input.value = '';
+                    statusEl.textContent = 'Отправлено ❤️';
+                    setTimeout(() => { statusEl.textContent = ''; }, 3000);
+                });
+                return;
+            }
+
+            try {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const db = getFirestore(app);
+                const auth = getAuth(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                const user = auth.currentUser;
+                if (!user) return;
+
+                const feedbackCol = collection(db, 'artifacts', appId, 'public', 'data', 'feedbacks');
+
+                onSnapshot(
+                    feedbackCol,
+                    (snapshot) => {
+                        const items = [];
+                        snapshot.forEach((doc) => items.push({ id: doc.id, ...doc.data() }));
+                        renderFeedbacks(items);
+                    },
+                    (err) => {
+                        console.error('Ошибка загрузки отзывов:', err);
+                        listEl.innerHTML = '<div class="feedback-empty">Не удалось загрузить отзывы.</div>';
+                    }
+                );
+
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const text = input.value.trim();
+                    if (!text || !auth.currentUser) return;
+
+                    submitBtn.disabled = true;
+                    statusEl.classList.remove('error');
+                    statusEl.textContent = 'Отправляем...';
+
+                    try {
+                        await addDoc(feedbackCol, {
+                            text,
+                            createdAt: new Date().toISOString(),
+                            createdAtMs: Date.now()
+                        });
+                        input.value = '';
+                        statusEl.textContent = 'Отправлено ❤️';
+                        setTimeout(() => { statusEl.textContent = ''; }, 3500);
+                    } catch (err) {
+                        console.error('Ошибка отправки отзыва:', err);
+                        statusEl.classList.add('error');
+                        statusEl.textContent = 'Не удалось отправить. Попробуй ещё раз.';
+                    } finally {
+                        submitBtn.disabled = false;
+                    }
+                });
+            } catch (err) {
+                console.error('Ошибка инициализации отзывов:', err);
+                listEl.innerHTML = '<div class="feedback-empty">Не удалось подключить отзывы.</div>';
+            }
+        }
+
+        initFeedback();
+    </script>
+</body>
+</html>
